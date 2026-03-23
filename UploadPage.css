@@ -1,0 +1,652 @@
+.upload-page {
+  animation: fadeIn 0.3s;
+}
+
+.upload-description {
+  color: var(--tg-theme-hint-color, #666666);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.upload-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.upload-hint {
+  color: var(--tg-theme-hint-color, #999999);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.upload-result {
+  margin-top: 24px;
+}
+
+.result-info {
+  margin-top: 16px;
+}
+
+.result-info h3 {
+  margin-bottom: 12px;
+  color: var(--tg-theme-text-color, #000000);
+}
+
+.matches-count {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.matches-list {
+  margin-top: 16px;
+}
+
+.matches-list h4 {
+  margin-bottom: 12px;
+  color: var(--tg-theme-text-color, #000000);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Модальное окно */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* Модальное окно с результатами - базовый z-index */
+.recognition-modal-content {
+  z-index: 1000;
+}
+
+/* Модальное окно с подробной информацией - поверх результатов */
+.modal-overlay-details {
+  z-index: 2000 !important;
+}
+
+.modal-content {
+  background: var(--tg-theme-bg-color, #ffffff);
+  border-radius: 12px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.recognition-modal-content {
+  max-width: 700px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+  position: sticky;
+  top: 0;
+  background: var(--tg-theme-bg-color, #ffffff);
+  z-index: 10;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: var(--tg-theme-text-color, #000);
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+  transform: scale(1.1);
+}
+
+.modal-close:active {
+  transform: scale(0.95);
+}
+
+.modal-close:focus-visible {
+  outline: 2px solid var(--tg-theme-button-color, #3390ec);
+  outline-offset: 2px;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+}
+
+.modal-field:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.modal-field label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--tg-theme-hint-color, #999999);
+}
+
+.modal-field span {
+  font-size: 16px;
+  color: var(--tg-theme-text-color, #000);
+  word-wrap: break-word;
+}
+
+/* Модальное окно результатов распознавания */
+.recognition-results-table-container {
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-x: auto;
+  margin: -20px;
+  padding: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Десктопная версия - улучшенная читаемость */
+@media (min-width: 769px) {
+  .recognition-results-table-container {
+    max-height: 70vh;
+  }
+
+  .recognition-results-table {
+    font-size: 15px;
+  }
+
+  .recognition-results-table th {
+    font-size: 15px;
+    padding: 16px 14px;
+  }
+
+  .recognition-results-table td {
+    padding: 16px 14px;
+  }
+
+  .recognition-results-table .search-text {
+    max-width: 350px;
+  }
+
+  .recognition-results-table .found-text {
+    max-width: 400px;
+  }
+
+  .actions-buttons-container {
+    gap: 16px;
+    width: 100%;
+  }
+
+  .recognition-results-table .btn-details,
+  .recognition-results-table .btn-confirm {
+    min-width: 140px;
+    padding: 12px 24px;
+    flex: 1;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
+.recognition-results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: auto;
+}
+
+.recognition-results-table thead {
+  background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.recognition-results-table th {
+  padding: 14px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--tg-theme-text-color, #000);
+  border-bottom: 2px solid var(--tg-theme-hint-color, #e0e0e0);
+  white-space: nowrap;
+}
+
+.recognition-results-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+  vertical-align: top;
+}
+
+.recognition-results-table tbody tr:hover {
+  background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+}
+
+.recognition-results-table tbody tr.has-match {
+  background: rgba(51, 144, 236, 0.05);
+}
+
+.recognition-results-table tbody tr.no-match {
+  background: rgba(255, 0, 0, 0.02);
+}
+
+.recognition-results-table .search-text {
+  font-weight: 500;
+  color: var(--tg-theme-text-color, #000);
+  word-break: break-word;
+  line-height: 1.5;
+  min-width: 150px;
+  max-width: 300px;
+}
+
+.recognition-results-table .found-text {
+  color: var(--tg-theme-text-color, #000);
+  word-break: break-word;
+  line-height: 1.5;
+  min-width: 150px;
+  max-width: 300px;
+}
+
+.recognition-results-table .no-match-text {
+  color: var(--tg-theme-hint-color, #999999);
+  font-style: italic;
+}
+
+.recognition-results-table .match-score-cell {
+  text-align: center;
+  min-width: 100px;
+  max-width: 120px;
+  white-space: nowrap;
+}
+
+.recognition-results-table .actions-cell {
+  min-width: 120px;
+  text-align: center;
+  position: sticky;
+  right: 0;
+  background: var(--tg-theme-bg-color, #ffffff);
+  z-index: 5;
+}
+
+.recognition-results-table .actions-row {
+  background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+}
+
+.recognition-results-table .actions-row.has-match {
+  background: rgba(51, 144, 236, 0.05);
+}
+
+.recognition-results-table .actions-row.no-match {
+  background: rgba(255, 0, 0, 0.02);
+}
+
+.recognition-results-table .actions-cell-full {
+  padding: 12px;
+  text-align: center;
+  border-top: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+  border-bottom: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+  background: var(--tg-theme-bg-color, #ffffff);
+}
+
+.actions-buttons-container {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 90px;
+}
+
+.recognition-results-table .btn-details,
+.recognition-results-table .btn-confirm {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  min-width: 120px;
+  max-width: 100%;
+  flex: 1;
+  border: none;
+  box-sizing: border-box;
+}
+
+.recognition-results-table .btn-details {
+  background: var(--tg-theme-button-color, #3390ec);
+  color: white;
+}
+
+.recognition-results-table .btn-details:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(51, 144, 236, 0.3);
+}
+
+.recognition-results-table .btn-details:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.recognition-results-table .btn-confirm {
+  background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+  color: var(--tg-theme-text-color, #000);
+  border: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+}
+
+.recognition-results-table .btn-confirm:hover:not(:disabled) {
+  background: var(--tg-theme-hint-color, #e0e0e0);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.recognition-results-table .btn-confirm:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.recognition-results-table .btn-confirm.confirmed {
+  background: var(--tg-theme-button-color, #3390ec);
+  color: white;
+  border: none;
+}
+
+.recognition-results-table .btn-confirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.recognition-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.recognition-result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+  border-radius: 8px;
+  border: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+  transition: all 0.2s;
+}
+
+.recognition-result-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-color: var(--tg-theme-button-color, #3390ec);
+}
+
+.recognition-result-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.recognition-result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recognition-label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--tg-theme-hint-color, #999999);
+  min-width: 140px;
+}
+
+.recognition-value {
+  font-size: 16px;
+  color: var(--tg-theme-text-color, #000);
+  word-wrap: break-word;
+  flex: 1;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .recognition-modal-content {
+    max-width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  .modal-header {
+    padding: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .modal-header h2 {
+    font-size: 16px;
+    flex: 1;
+    min-width: 100%;
+  }
+
+  .modal-body {
+    padding: 12px;
+  }
+
+  .recognition-results-table-container {
+    max-height: calc(100vh - 200px);
+    margin: -12px;
+    padding: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .recognition-results-table {
+    font-size: 13px;
+    width: 100%;
+    table-layout: auto;
+  }
+
+  .recognition-results-table th,
+  .recognition-results-table td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+
+  .recognition-results-table th {
+    font-size: 12px;
+    padding: 10px 6px;
+  }
+
+  .recognition-results-table .search-text {
+    min-width: 120px;
+    max-width: 200px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .recognition-results-table .found-text {
+    min-width: 120px;
+    max-width: 200px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .recognition-results-table .match-score-cell {
+    min-width: 70px;
+    max-width: 90px;
+    font-size: 12px;
+  }
+
+  .recognition-results-table .actions-cell-full {
+    padding: 10px 8px;
+  }
+  
+  .actions-buttons-container {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+    width: 100%;
+  }
+  
+  .recognition-results-table .btn-details,
+  .recognition-results-table .btn-confirm {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    min-width: auto;
+    box-sizing: border-box;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .modal-close {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .btn-primary {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+}
+
+.btn-details {
+  padding: 6px 12px;
+  background: var(--tg-theme-button-color, #3390ec);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 80px;
+  max-width: 100px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.btn-details:hover {
+  opacity: 0.9;
+}
+
+.btn-confirm {
+  padding: 6px 12px;
+  background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+  color: var(--tg-theme-text-color, #000);
+  border: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 80px;
+  max-width: 100px;
+  text-align: center;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.btn-confirm.confirmed {
+  background: var(--tg-theme-button-color, #3390ec);
+  color: white;
+  border: none;
+}
+
+.btn-confirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.match-score {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.match-score.score-0 {
+  background: #ef4444;
+  color: white;
+}
+
+.match-score.score-1 {
+  background: #f59e0b;
+  color: white;
+}
+
+.match-score.score-2,
+.match-score.score-3,
+.match-score.score-4 {
+  background: #10b981;
+  color: white;
+}
+
+.empty-state {
+  padding: 40px;
+  text-align: center;
+  color: var(--tg-theme-hint-color, #999999);
+}
+
+.error {
+  padding: 12px;
+  background: #fee;
+  border: 1px solid #fcc;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  color: #c00;
+  font-size: 14px;
+}
+

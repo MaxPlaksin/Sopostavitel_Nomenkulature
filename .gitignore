@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Runtime/user data
+temp/
+uploads/
+
+# Logs
+*.log
+*.trace
+
+# Secrets
+.env
+*.env
+
+# OS/metadata
+.DS_Store
+._*
+
+# Large/binary project data (spreadsheets, etc.)
+*.xlsx
+*.xls
+*.csv
+
+# Node (if web assets are present)
+node_modules/
+dist/
+build/
+
